@@ -1,0 +1,73 @@
+/* ── Reset & base styles ─────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Dark theme palette */
+  --bg-primary: #0f1117;
+  --bg-secondary: #1a1d27;
+  --bg-card: #222632;
+  --bg-hover: #2a2e3d;
+  --text-primary: #e8eaf0;
+  --text-secondary: #9ea3b5;
+  --text-muted: #6b7080;
+  --border: #2e3348;
+  --accent: #7c6df0;
+  --accent-glow: rgba(124, 109, 240, 0.25);
+  --success: #34d399;
+  --error: #f87171;
+  --warning: #fbbf24;
+
+  /* Team colours */
+  --gov-primary: #3b82f6;
+  --gov-bg: rgba(59, 130, 246, 0.08);
+  --gov-border: rgba(59, 130, 246, 0.25);
+  --opp-primary: #ef4444;
+  --opp-bg: rgba(239, 68, 68, 0.08);
+  --opp-border: rgba(239, 68, 68, 0.25);
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  --transition: 0.2s ease;
+
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}
+
+input[type='file'] {
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}

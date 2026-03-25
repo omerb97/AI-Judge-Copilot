@@ -1,0 +1,385 @@
+/* ── Results page styles ─────────────────────── */
+
+.results-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Back link ────────────────────────────── */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.back-link:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ── Title ────────────────────────────────── */
+.results-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.debate-id {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.debate-id code {
+  background: var(--bg-card);
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-family: 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 0.8rem;
+}
+
+/* ── Progress tracker ─────────────────────── */
+.progress-tracker {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 1.25rem 1rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.progress-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.progress-step::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border);
+}
+
+.progress-step:last-child::after {
+  display: none;
+}
+
+.progress-step.done::after {
+  background: var(--success);
+}
+
+.progress-step.active::after {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--border) 100%);
+}
+
+.step-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  z-index: 1;
+  border: 2px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.progress-step.done .step-dot {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.progress-step.active .step-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+.pulse-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulse-ring 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.step-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+  max-width: 90px;
+}
+
+.progress-step.done .step-label {
+  color: var(--success);
+}
+
+.progress-step.active .step-label {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ── Poll error ───────────────────────────── */
+.poll-error {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--warning);
+  font-size: 0.85rem;
+}
+
+/* ── Error card ───────────────────────────── */
+.error-card {
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  text-align: center;
+}
+
+.error-card p {
+  color: var(--error);
+  margin-bottom: 0.75rem;
+}
+
+.retry-link {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── Results content ──────────────────────── */
+.results-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section titles ───────────────────────── */
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+/* ── Ranking ──────────────────────────────── */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ranking-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  transition: transform var(--transition);
+}
+
+.ranking-card:hover {
+  transform: translateX(4px);
+}
+
+.ranking-card.result-gov {
+  border-left: 3px solid var(--gov-primary);
+}
+
+.ranking-card.result-opp {
+  border-left: 3px solid var(--opp-primary);
+}
+
+.rank-badge {
+  font-size: 1.5rem;
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+.rank-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.rank-team-code {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.rank-team-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.rank-score {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Rationale ────────────────────────────── */
+.rationale-card {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+}
+
+/* ── Judges ───────────────────────────────── */
+.judge-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.judge-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition);
+}
+
+.judge-toggle:hover {
+  background: var(--bg-hover);
+}
+
+.judge-chevron {
+  font-size: 0.6rem;
+  transition: transform var(--transition);
+  color: var(--text-muted);
+}
+
+.judge-chevron.open {
+  transform: rotate(90deg);
+}
+
+.judge-name {
+  flex: 1;
+}
+
+.judge-details {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--border);
+  animation: fadeIn 0.25s ease;
+}
+
+.judge-ranking {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  flex-wrap: wrap;
+}
+
+.mini-rank {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+}
+
+.mini-rank.result-gov {
+  border-color: var(--gov-border);
+}
+
+.mini-rank.result-opp {
+  border-color: var(--opp-border);
+}
+
+.mini-rank-pos {
+  font-size: 0.9rem;
+}
+
+.mini-rank-team {
+  font-weight: 500;
+}
+
+.judge-rationale {
+  margin-top: 0.25rem;
+}
+
+.judge-rationale h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+}
+
+.judge-rationale p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* ── Responsive ───────────────────────────── */
+@media (max-width: 640px) {
+  .progress-tracker {
+    padding: 1rem 0.5rem;
+  }
+
+  .step-label {
+    font-size: 0.6rem;
+    max-width: 65px;
+  }
+
+  .ranking-card {
+    flex-wrap: wrap;
+  }
+}
