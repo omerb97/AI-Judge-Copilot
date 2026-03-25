@@ -1,0 +1,14 @@
+node_modules
+src
+*.ts
+*.tsx
+*.css
+*.svg
+*.md
+.env
+.env.*
+tsconfig*
+vite.config.*
+eslint*
+package-lock.json
+public
