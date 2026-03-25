@@ -254,7 +254,7 @@ async def get_debate_results(debate_id: str):
         )
 
     # Load the chair result
-    chair_path = f"{debate_id}/chair_result.json"
+    chair_path = f"{debate_id}/judgments/chair_final.json"
     if not blob_exists(container, chair_path):
         raise HTTPException(status_code=404, detail="Chair result not found.")
 
@@ -264,12 +264,24 @@ async def get_debate_results(debate_id: str):
         logger.exception("Error reading chair result for %s", debate_id)
         raise HTTPException(status_code=500, detail="Error reading results.") from exc
 
+    # Transform to match frontend expected format
+    judge_results = []
+    for jr in chair_data.get("individual_judge_results", []):
+        judge_results.append({
+            "judge_id": jr.get("judge_id", ""),
+            "judge_name": jr.get("judge_persona", jr.get("judge_name", "")),
+            "ranking": jr.get("ranking", []),
+            "rationale": jr.get("rationale", ""),
+        })
+
     return {
         "debate_id": debate_id,
         "status": metadata.status.value,
         "motion": metadata.motion,
         "infoslide": metadata.infoslide,
-        "results": chair_data,
+        "final_ranking": chair_data.get("final_ranking", []),
+        "chair_rationale": chair_data.get("rationale", ""),
+        "judge_results": judge_results,
     }
 
 

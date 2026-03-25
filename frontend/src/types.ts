@@ -49,17 +49,23 @@ export const TEAMS: TeamCode[] = ['OG', 'OO', 'CG', 'CO'];
 /* ── API response shapes ── */
 
 export type DebateStatus =
-  | 'uploading'
+  | 'uploaded'
   | 'transcribing'
   | 'judging'
-  | 'chair_deciding'
-  | 'complete'
-  | 'error';
+  | 'chair_deliberating'
+  | 'completed'
+  | 'failed';
 
 export interface StatusResponse {
   debate_id: string;
   status: DebateStatus;
-  message?: string;
+  motion: string;
+  infoslide?: string | null;
+  transcripts_completed: number;
+  transcripts_total: number;
+  judges_completed: number;
+  judges_total: number;
+  error_message?: string | null;
 }
 
 export interface TeamRanking {

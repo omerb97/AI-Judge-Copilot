@@ -10,20 +10,20 @@ import { TEAM_LABELS } from '../types';
 import './ResultsPage.css';
 
 const STATUS_MESSAGES: Record<DebateStatus, string> = {
-  uploading: 'Uploading…',
+  uploaded: 'Uploading…',
   transcribing: 'Transcribing speeches…',
   judging: 'Judges deliberating…',
-  chair_deciding: 'Chair deciding…',
-  complete: 'Complete!',
-  error: 'An error occurred.',
+  chair_deliberating: 'Chair deciding…',
+  completed: 'Complete!',
+  failed: 'An error occurred.',
 };
 
 const PROGRESS_STEPS: DebateStatus[] = [
-  'uploading',
+  'uploaded',
   'transcribing',
   'judging',
-  'chair_deciding',
-  'complete',
+  'chair_deliberating',
+  'completed',
 ];
 
 function rankBadge(rank: number) {
@@ -38,7 +38,7 @@ function teamColorClass(team: TeamCode) {
 function ResultsPage() {
   const { debateId } = useParams<{ debateId: string }>();
 
-  const [status, setStatus] = useState<DebateStatus>('uploading');
+  const [status, setStatus] = useState<DebateStatus>('uploaded');
   const [results, setResults] = useState<DebateResults | null>(null);
   const [expandedJudges, setExpandedJudges] = useState<Set<string>>(new Set());
   const [pollError, setPollError] = useState<string | null>(null);
@@ -66,11 +66,11 @@ function ResultsPage() {
         setStatus(res.status);
         setPollError(null);
 
-        if (res.status === 'complete') {
+        if (res.status === 'completed') {
           stopPolling();
           const data = await getDebateResults(debateId);
           if (!cancelled) setResults(data);
-        } else if (res.status === 'error') {
+        } else if (res.status === 'failed') {
           stopPolling();
         }
       } catch {
@@ -133,7 +133,7 @@ function ResultsPage() {
         <div className="poll-error" role="alert">{pollError}</div>
       )}
 
-      {status === 'error' && (
+      {status === 'failed' && (
         <div className="error-card" role="alert">
           <p>Something went wrong while processing this debate.</p>
           <Link to="/" className="retry-link">← Try again</Link>
